@@ -1,0 +1,376 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+    background-color: #f4f4f5;
+    color: #1a1a1a;
+    overflow-y: auto; 
+    min-height: 100vh;
+}
+
+/* --- CABEÇALHO --- */
+header {
+    background: #ffffff;
+    padding: 15px 40px;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #111827;
+    letter-spacing: -0.5px;
+}
+
+/* --- ESTRUTURA PRINCIPAL --- */
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- TELAS --- */
+.tela {
+    display: none;
+}
+.tela.ativa {
+    display: block;
+}
+
+/* --- TELA 1: EDITOR --- */
+#tela-editor.ativa {
+    display: flex;
+    justify-content: center;
+    padding-top: 40px;
+}
+
+.input-card {
+    background: #ffffff;
+    width: 800px;
+    max-width: 100%;
+    padding: 35px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.input-card h2 { color: #111827; margin-bottom: 8px; font-size: 1.2rem; }
+.input-card p { color: #4b5563; margin-bottom: 24px; font-size: 0.9rem; }
+
+/* Tabs */
+.tabs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.tab-btn {
+    padding: 8px 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+    color: #6b7280;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.tab-btn.ativa {
+    color: #111827;
+    border-bottom-color: #111827;
+}
+
+.tab-content { display: none; }
+.tab-content.ativa { display: block; }
+
+textarea {
+    width: 100%;
+    height: 350px;
+    padding: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    resize: vertical;
+    background-color: #fafafa;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #111827;
+    background-color: #ffffff;
+}
+
+.upload-area {
+    border: 1px dashed #9ca3af;
+    padding: 60px 20px;
+    text-align: center;
+    border-radius: 4px;
+    background-color: #fafafa;
+    transition: all 0.2s;
+}
+
+.upload-area:hover { border-color: #111827; background-color: #f3f4f6; }
+.upload-area p { margin-bottom: 15px; color: #4b5563; font-size: 0.9rem; }
+
+/* Botão Principal do Formulário */
+.btn-primario {
+    width: 100%;
+    padding: 12px;
+    background-color: #111827;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background 0.2s;
+}
+
+.btn-primario:hover { background-color: #374151; }
+.btn-primario:disabled { background-color: #9ca3af; cursor: not-allowed; }
+
+/* --- TELA 2: REVISÃO (TOOLBAR E BOTÕES) --- */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: #ffffff;
+    padding: 12px 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+
+.toolbar-acoes {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Padronização de altura e fonte para os 3 botões da barra */
+.btn-voltar, .btn-secundario, .btn-primario-sm {
+    padding: 0 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    margin: 0;
+}
+
+.btn-voltar {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+.btn-voltar:hover { background: #f3f4f6; color: #111827; }
+
+.btn-secundario {
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    color: #374151;
+}
+.btn-secundario:hover { background: #f9fafb; border-color: #9ca3af; }
+
+.btn-primario-sm {
+    background-color: #111827;
+    color: white;
+    border: 1px solid #111827;
+    transition: background 0.2s;
+}
+.btn-primario-sm:hover { background-color: #374151; }
+
+.badge {
+    background-color: #f3f4f6;
+    color: #374151;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid #d1d5db;
+}
+
+/* --- VISUALIZADOR DE DOCUMENTO --- */
+.split-view {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.doc-viewer {
+    flex: 2;
+    min-width: 0;
+}
+
+.folha-papel {
+    background-color: #ffffff;
+    padding: 60px 80px;
+    min-height: 100vh;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #000;
+    white-space: pre-wrap;
+    border-radius: 2px;
+}
+
+/* --- DESTAQUE DE ERRO PADRONIZADO --- */
+mark.erro-highlight {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-bottom: 1px dashed #ef4444;
+    cursor: pointer;
+    padding: 0 2px;
+}
+
+mark.erro-highlight:hover {
+    background-color: #fecaca;
+}
+
+mark.erro-highlight.focado {
+    background-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+/* --- PAINEL LATERAL DE ERROS --- */
+.painel-erros {
+    flex: 1;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 40px);
+    position: sticky;
+    top: 20px;
+}
+
+.painel-erros h3 {
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+    color: #111827;
+    font-size: 1rem;
+}
+
+#lista-erros-container {
+    padding: 15px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Títulos das Seções */
+.titulo-secao {
+    font-size: 0.75rem;
+    color: #6b7280;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin: 15px 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.grupo-erros { margin-bottom: 20px; }
+
+/* Cards de Erro */
+.card-erro {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #ef4444;
+    border-radius: 4px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.card-titulo {
+    font-weight: 600;
+    color: #991b1b;
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+}
+
+.card-msg {
+    font-size: 0.85rem;
+    color: #374151;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+.btn-ir, .btn-corrigir {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.btn-ir {
+    background-color: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+.btn-ir:hover { background-color: #f3f4f6; }
+
+.btn-corrigir {
+    background-color: #111827;
+    color: #ffffff;
+    border: 1px solid #111827;
+}
+.btn-corrigir:hover { background-color: #374151; }
+
+/* Card de alerta (Amarelo) */
+.card-erro.alerta {
+    border-left: 4px solid #f59e0b;
+}
+.card-erro.alerta .card-titulo {
+    color: #b45309;
+}
+
+/* --- NOTIFICAÇÕES (Toast) --- */
+.toast {
+    visibility: hidden;
+    min-width: 250px;
+    background-color: #111827;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 4px;
+    padding: 12px 16px;
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%);
+    font-weight: 400;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    opacity: 0;
+    transition: opacity 0.3s, bottom 0.3s;
+}
+
+.toast.mostrar {
+    visibility: visible;
+    opacity: 1;
+    bottom: 50px;
+}
